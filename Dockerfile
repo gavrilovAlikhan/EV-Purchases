@@ -21,4 +21,6 @@ COPY . .
 
 RUN uv sync --frozen --no-dev
 
-CMD ["uv", "run", "uvicorn", "ev_purchases.service:app", "--host", "0.0.0.0", "--port", "8000"]
+RUN chmod +x start.sh
+EXPOSE 8501
+CMD ["./start.sh"]
