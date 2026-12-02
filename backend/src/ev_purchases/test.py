@@ -3,6 +3,7 @@ import pandas as pd
 from pathlib import Path
 from ev_purchases.data_loader import load_data
 from ev_purchases.utils.generate_postcode_lookup import generate_postcode_station_lookup
+import yaml
 
 # File loading
 ROOT = Path(__file__).resolve().parents[3]
@@ -31,13 +32,7 @@ test_dict = {
     ],
 }
 
+with open(ROOT / "configs/postcode_lookup.yaml") as f:
+    test = yaml.safe_load(f)
 
-test_list = [
-        f"{k} (City Type: {v['City_Type']}, ⚡Stations: {v['Stations']})"
-        for k, v in home_postcodes.items()
-    ]
-
-a = test_list[0]
-
-print(a)
-print(a.split(" ("))
+print(test['Home_Postcodes'])
