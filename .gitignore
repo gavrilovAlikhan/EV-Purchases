@@ -21,8 +21,8 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 
-models/*
-!models/.gitkeep
+# models/*
+# !models/.gitkeep
 
 *.csv
 *.parquet
