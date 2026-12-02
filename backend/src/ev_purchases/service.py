@@ -9,19 +9,19 @@ from ev_purchases.data_loader import load_data
 from pathlib import Path
 from ev_purchases.utils.generate_postcode_lookup import generate_postcode_station_lookup
 import shap
+import yaml
 
 # File loading
 ROOT = Path(__file__).resolve().parents[3]
-df = load_data(ROOT / "data/raw/train.csv")
+
+# Load postcodes
+with open(ROOT / "configs/postcode_lookup.yaml") as f:
+    postcodes_lookup_config = yaml.safe_load(f)
 
 # Postcode lookup variables
 rng = np.random.default_rng(seed=42)
-home_postcodes = generate_postcode_station_lookup(
-    rng=rng, df=df, n=50, station_type="Home"
-)
-work_postcodes = generate_postcode_station_lookup(
-    rng=rng, df=df, n=50, station_type="Work"
-)
+home_postcodes = postcodes_lookup_config["Home_Postcodes"]
+work_postcodes = postcodes_lookup_config["Work_Postcodes"]
 
 # Model values
 bundle = joblib.load(ROOT / "models/model.joblib")
